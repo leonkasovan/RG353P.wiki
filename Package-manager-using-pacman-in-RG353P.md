@@ -1,5 +1,5 @@
 ### Setup pacman
-1. Edit file with nano /etc/pacman.conf
+1. Edit file with nano _/etc/pacman.conf_  
 Change from
 ```cfg
 [anbernic]
