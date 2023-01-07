@@ -1,3 +1,5 @@
+Complete Wiki: https://wiki.archlinux.org/title/Pacman
+
 ### Setup pacman
 0. Edit file with nano _/etc/pacman.conf_  
 Change `Architecture = rg353` to `Architecture = aarch64`  
@@ -46,6 +48,7 @@ core/psmisc 23.6-1 [installed]
 ```
 ***
 ### Download and install package
-Download package and its depends: `pacman -S psmisc`  
-Download package without its depends: `pacman -Sdd psmisc`  
-Download package without its depends and overwrite existing file: `pacman -Sdd --overwrite psmisc`  
+Download and install package with its depends: `pacman -S psmisc`  
+Download and install package without its depends: `pacman -Sdd psmisc`  
+Download and install package without its depends and overwrite existing file: `pacman -Sdd --overwrite psmisc`  
+Download (no install) package without its depends: `pacman -Sddw psmisc` check in _/userdata/system/pacman/pkg/_  
