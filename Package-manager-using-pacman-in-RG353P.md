@@ -23,6 +23,6 @@ Sync content files database: `pacman -Fy`
 ***
 
 ### Search package
-Search package contains name psmisc: `pacman -Ss psmisc`
+Search package contains name psmisc: `pacman -Ss psmisc`  
 Search file contains name pstree: `pacman -F pstree`  
 
