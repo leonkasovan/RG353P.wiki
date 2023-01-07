@@ -2,7 +2,7 @@
 1. Edit file with nano _/userdata/system/pacman/pacman.conf_  
 ```cfg
 [batocera]
-Server            = https://store.batocera.org/
+Server = https://store.batocera.org/
 
 [community]
 Server = http://mirror.archlinuxarm.org/aarch64/community/
@@ -14,9 +14,9 @@ Server = http://mirror.archlinuxarm.org/aarch64/core/
 Server = http://mirror.archlinuxarm.org/aarch64/extra/
 ```
 
-2. Sync remote pacman database  
-Sync packages database: `pacman -Sy`  
-Sync content files database: `pacman -Fy`  
+2. Sync pacman database  
+Synchronize and refresh the package databases: `pacman -Sy`  
+Synchronize content files database: `pacman -Fy`  
 
 
 3. `pacman-key --init`
