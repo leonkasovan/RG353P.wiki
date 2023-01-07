@@ -18,6 +18,7 @@ Server = http://mirror.archlinuxarm.org/aarch64/extra/
 `pacman -Fy`  
 `pacman -Sy`
 
+3. `pacman-key --init`
 ***
 
 ### Search package
