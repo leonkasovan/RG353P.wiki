@@ -35,3 +35,7 @@ Synchronize content files database: `pacman -Fy`
 Search package contains name psmisc: `pacman -Ss psmisc`  
 Search file contains name pstree: `pacman -F pstree`  
 
+### Download and install package
+Download package and its depends: `pacman -S psmisc`  
+Download package without its depends: `pacman -Sdd psmisc`  
+Download package without its depends and overwrite existing file: `pacman -Sdd --overwrite psmisc`  
