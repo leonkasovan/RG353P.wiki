@@ -1,12 +1,12 @@
 ### Setup pacman
-1. Edit file with nano /etc/pacman.conf  
-Change from  
+1. Edit file with nano /etc/pacman.conf
+Change from
 ```cfg
-[anbernic]  
-Server            = https://store.anbernic.org/
+[anbernic]
+Server = https://store.anbernic.org/
 ```
-to  
+to
 ```cfg
 [batocera]
-Server            = https://store.batocera.org/
+Server = https://store.batocera.org/
 ```
