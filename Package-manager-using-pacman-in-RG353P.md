@@ -15,7 +15,7 @@ Server = http://mirror.archlinuxarm.org/aarch64/extra/
 ```
 
 2. Sync remote pacman database  
-Sync packages database: `pacman -Sy`
+Sync packages database: `pacman -Sy`  
 Sync content files database: `pacman -Fy`  
 
 
