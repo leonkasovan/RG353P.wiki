@@ -1,7 +1,7 @@
 ### Setup pacman
 1. Edit file with nano /etc/pacman.conf  
 Change from  
-`[anbernic]
+`[anbernic]  
 Server            = https://store.anbernic.org/`
 to  
 `[batocera]`  
