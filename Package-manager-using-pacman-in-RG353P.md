@@ -32,9 +32,19 @@ Synchronize content files database: `pacman -Fy`
 ***
 
 ### Search package
-Search package contains name psmisc: `pacman -Ss psmisc`  
-Search file contains name pstree: `pacman -F pstree`  
-
+Search package contains name psmisc: `pacman -Ss psmisc`
+```
+core/psmisc 23.6-1 [installed]
+    Miscellaneous procfs tools
+core/psmisc-debug 23.6-1
+    Detached debugging symbols for psmisc
+```
+Search file contains name pstree: `pacman -F pstree`
+```
+core/psmisc 23.6-1 [installed]
+    usr/bin/pstree
+```
+***
 ### Download and install package
 Download package and its depends: `pacman -S psmisc`  
 Download package without its depends: `pacman -Sdd psmisc`  
