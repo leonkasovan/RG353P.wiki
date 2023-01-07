@@ -10,3 +10,6 @@ to
 [batocera]
 Server = https://store.batocera.org/
 ```
+
+2. Sync remote pacman database
+`pacman -Fy`
