@@ -1,9 +1,12 @@
 ### Setup pacman
-0. Edit file with nano _/etc/pacman.conf_  and remove this lines
+0. Edit file with nano _/etc/pacman.conf_  
+Remove this lines
 ```
 [anbernic]
 Server            = https://store.anbernic.org/
 ```
+Change `Architecture = rg353` to `Architecture = aarch64`  
+
 1. Edit file with nano _/userdata/system/pacman/pacman.conf_  
 ```cfg
 [batocera]
