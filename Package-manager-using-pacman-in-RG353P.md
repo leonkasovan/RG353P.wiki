@@ -1,4 +1,9 @@
 ### Setup pacman
+0. Edit file with nano _/etc/pacman.conf_  and remove this lines
+```
+[anbernic]
+Server            = https://store.anbernic.org/
+```
 1. Edit file with nano _/userdata/system/pacman/pacman.conf_  
 ```cfg
 [batocera]
