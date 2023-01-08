@@ -56,4 +56,4 @@ Download and install package without its depends and overwrite existing file: `p
 Download (no install) package without its depends: `pacman -Sddw psmisc` check in _/userdata/system/pacman/pkg/_  
 Install local package: `pacman -U luax-5.1.5-1-aarch64.pkg.tar.zst`
 ### Misc
-
+After installing packages, execute command: `anbernic-save-overlays` for saving permanent changes in system
