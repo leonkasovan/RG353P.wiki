@@ -11,7 +11,7 @@ BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation stop # button released
 BTN_MODE+BTN_TR2 0 /etc/init.d/S31emulationstation restart # button pressed
 BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation restart # button released
 ```
-Key events carry the value 1 for a key being pressed and transmit the payload 0 when it is released; holding the key down constantly yields events with a value of 2.
+Key events carry the value 0 for a key being pressed and transmit the payload 1 when it is released; holding the key down constantly yields events with a value of 2.
 
 ### Trace input event
 `thd --dump /dev/input/event*`
