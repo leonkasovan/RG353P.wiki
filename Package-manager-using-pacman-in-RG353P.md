@@ -1,7 +1,8 @@
-Manual pacman: https://wiki.archlinux.org/title/Pacman
-Create Package: https://wiki.batocera.org/create_pacman_package
+Manual pacman: https://wiki.archlinux.org/title/Pacman  
+Create Package: https://wiki.batocera.org/create_pacman_package  
 
 ### Setup pacman
+0. Check configuration: `pacman-conf`  
 0. Edit file with nano _/etc/pacman.conf_  
 Change `Architecture = rg353` to `Architecture = aarch64`  
 Add `SigLevel = Never`  
