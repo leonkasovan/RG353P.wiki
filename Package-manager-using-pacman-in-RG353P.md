@@ -1,4 +1,5 @@
-Complete Wiki: https://wiki.archlinux.org/title/Pacman
+Manual pacman: https://wiki.archlinux.org/title/Pacman
+Create Package: https://wiki.batocera.org/create_pacman_package
 
 ### Setup pacman
 0. Edit file with nano _/etc/pacman.conf_  
@@ -52,3 +53,6 @@ Download and install package with its depends: `pacman -S psmisc`
 Download and install package without its depends: `pacman -Sdd psmisc`  
 Download and install package without its depends and overwrite existing file: `pacman -Sdd --overwrite psmisc`  
 Download (no install) package without its depends: `pacman -Sddw psmisc` check in _/userdata/system/pacman/pkg/_  
+Install local package: `pacman -U luax-5.1.5-1-aarch64.pkg.tar.zst`
+### Misc
+
