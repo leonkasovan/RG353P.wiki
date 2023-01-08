@@ -8,8 +8,8 @@ User Configuration: /userdata/system/configs/multimedia_keys.conf
 ```
 BTN_MODE+BTN_TL2 0 /etc/init.d/S31emulationstation stop # button pressed
 BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation stop # button released
-BTN_MODE+BTN_TR2 0 /etc/init.d/S31emulationstation stop # button pressed
-BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation stop # button released
+BTN_MODE+BTN_TR2 0 /etc/init.d/S31emulationstation restart # button pressed
+BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation restart # button released
 ```
 
 ### Trace input event
