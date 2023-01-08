@@ -6,10 +6,10 @@ Sample: https://github.com/wertarbyte/triggerhappy/blob/master/triggerhappy.conf
 System Configuration: /etc/triggerhappy/triggers.d/multimedia_keys.conf  
 User Configuration: /userdata/system/configs/multimedia_keys.conf  
 ```
-BTN_MODE+BTN_TL2 0 /etc/init.d/S31emulationstation stop # button pressed
-BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation stop # button released
-BTN_MODE+BTN_TR2 0 /etc/init.d/S31emulationstation restart # button pressed
-BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation restart # button released
+BTN_MODE+BTN_THUMBR 0 /etc/init.d/S31emulationstation stop
+BTN_MODE+BTN_THUMBR 1 /etc/init.d/S31emulationstation stop
+BTN_MODE+BTN_TR2 0 /etc/init.d/S31emulationstation restart
+BTN_MODE+BTN_TL2 1 /etc/init.d/S31emulationstation restart
 ```
 Key events carry the value 0 for a key being pressed and transmit the payload 1 when it is released; holding the key down constantly yields events with a value of 2.
 
