@@ -54,7 +54,7 @@ Download and install package with its depends: `pacman -S psmisc`
 Download and install package without its depends: `pacman -Sdd psmisc`  
 Download and install package without its depends and overwrite existing file: `pacman -Sdd --overwrite psmisc`  
 Download (no install) package without its depends: `pacman -Sddw psmisc` check in _/userdata/system/pacman/pkg/_  
-Install local package: `pacman -U luax-5.1.5-1-aarch64.pkg.tar.zst`
+Install local package: `pacman -U luax-5.1.5-1-aarch64.pkg.tar.zst`  
 Install local package and overwrite existing file: `pacman -U --overwrite /usr/bin/killall /userdata/roms/rg535p/mini-tools-1.0.1-1-aarch64.pkg.tar.zst`
 ### Misc
 After installing packages, execute command: `anbernic-save-overlay` for saving permanent changes in system
