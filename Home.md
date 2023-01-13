@@ -9,3 +9,6 @@ Press `START` -> `MAIN MENU` -> `NETWORK SETTINGS`
 
 Open ssh IP ADDRESS (192.168.1.X) and execute this command:  
 `wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/rg353p_setup.sh -O - | /bin/bash`
+
+When ssh rejected, fix use this command in PC:  
+`del "C:\Users\Personal Komputer\.ssh\known_hosts"`
