@@ -12,3 +12,26 @@ Open ssh IP ADDRESS (192.168.1.X) and execute this command:
 
 When ssh rejected, fix use this command in PC:  
 `del "C:\Users\Personal Komputer\.ssh\known_hosts"`
+
+Initial Disk Mount  
+```
+# df
+Filesystem           1K-blocks      Used Available Use% Mounted on
+none                    997812         0    997812   0% /dev
+/dev/mmcblk1p1         3139576   2409368    730208  77% /boot
+tmpfs                   262144        12    262132   0% /overlay
+/dev/loop0             2368512   2368512         0 100% /overlay/base
+overlay                 262144        12    262132   0% /
+tmpfs                  1008516         0   1008516   0% /dev/shm
+tmpfs                  1008516         4   1008512   0% /tmp
+tmpfs                  1008516      4064   1004452   0% /var
+tmpfs                  1008516       220   1008296   0% /run
+tmpfs                  1008516         0   1008516   0% /media
+/dev/mmcblk1p2         6143552    975328   5151840  16% /userdata
+/dev/mmcblk1p1         3139576   2409368    730208  77% /media/ANBERNIC
+/dev/mmcblk1p2         6143552    975328   5151840  16% /media/SHARE
+/dev/mmcblk1p3        52294112        32  52294080   0% /media/GAMES
+/dev/mmcblk2p1        15547392    289992  15257400   2% /media/NO_LABEL
+/dev/mmcblk2p1        15547392    289992  15257400   2% /userdata/roms
+```
+
