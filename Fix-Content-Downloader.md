@@ -1,5 +1,5 @@
 edit `nano /etc/pacman.conf`
-from
+from  
 ```
 [anbernic]
 Server = https://store.anbernic.org/
@@ -22,7 +22,7 @@ to
         if test ! -e /userdata/system/pacman/db/sync/batocera.db
 ```
 
-*** Fix Theme Downloader
+### Fix Theme Downloader
 Edit `nano /usr/bin/anbernic-es-theme`  
 ```
 CONFIGDIR="/userdata/themes"
