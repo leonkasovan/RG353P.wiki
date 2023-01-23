@@ -21,3 +21,17 @@ to
 "list")
         if test ! -e /userdata/system/pacman/db/sync/batocera.db
 ```
+
+*** Fix Theme Downloader
+Edit `nano /usr/bin/anbernic-es-theme`  
+```
+CONFIGDIR="/userdata/themes"
+THEMESLIST="https://updates.anbernic.org/themes.txt"
+LOCALTHEMESLIST="/userdata/system/themes.txt"
+```
+to   
+```
+CONFIGDIR="/userdata/themes"
+THEMESLIST="https://updates.batocera.org/themes.txt"
+LOCALTHEMESLIST="/userdata/system/themes.txt"
+```
