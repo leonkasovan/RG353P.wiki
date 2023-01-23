@@ -1,6 +1,6 @@
 ### Fix Content Downloader
-edit `nano /etc/pacman.conf`
-from  
+edit `nano /etc/pacman.conf`   
+from   
 ```
 [anbernic]
 Server = https://store.anbernic.org/
@@ -35,4 +35,10 @@ to
 CONFIGDIR="/userdata/themes"
 THEMESLIST="https://updates.batocera.org/themes.txt"
 LOCALTHEMESLIST="/userdata/system/themes.txt"
+```
+Edit `nano anbernic.conf`
+Add this line:
+```
+global.updates.url=https://updates.batocera.org
+global.themes.url=https://updates.batocera.org/themes.json
 ```
