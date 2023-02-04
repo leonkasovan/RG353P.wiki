@@ -1,12 +1,12 @@
-#Welcome to the RG353P wiki!
+# Welcome to the RG353P
 
-##Anbernic 353P Device specification:
+## Anbernic 353P Device specification:
 CPU: RK3566 Quad-core 1.8ghz CPU Cortex-A55  
 GPU: Mali-G52 (Support OpenGL ES 1.1/2.0/3.2,OpenCL 2.0,Vulkan 1.1)  
 Screen: 3.5" IPS touchscreen display (640 x 480)  
 Instruction set architecture: ARMv8-A  
 
-Compiler and Build setting:
+### Compiler and Build setting:
 `CPUFLAGS += -march=armv8-a -mtune=cortex-a55`
 
 Set device for the first time:  
