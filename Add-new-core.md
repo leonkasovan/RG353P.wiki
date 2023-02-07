@@ -7,6 +7,7 @@
 1. Copy core file to cd ~/usr/lib/libretro/~  
 
 # Register system to emulationstation
+`nano /userdata/system/configs/emulationstation/es_systems_nds.cfg`   
 ```
 <system>
 	<fullname>Nintendo DS</fullname>
