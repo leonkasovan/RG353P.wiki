@@ -4,6 +4,11 @@
 
 # Install core
 Copy core file to `/usr/lib/libretro/`  
+```
+desmume2015_libretro.so
+melonds_libretro.so
+mupen64plus-next_libretro.so
+```
 
 # Register system to emulationstation
 `nano /userdata/system/configs/emulationstation/es_systems_nds.cfg`   
