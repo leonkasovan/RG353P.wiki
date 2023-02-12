@@ -1,3 +1,21 @@
-#define HAVE_INTL
-in Windows.cpp
-es-app/src/services/HttpServerThread.cpp
+1. `git clone --recursive https://github.com/batocera-linux/batocera-emulationstation.git`
+2. `cd batocera-emulationstation`
+3. `nano CMakeList.txt` 
+```
+option(CEC "CEC" OFF)
+option(DISABLE_KODI "Set to ON to disable kodi in menu" ON)
+#find_package(udev)
+```
+4. `nano CMake/Packages/FindOpenGLES2.cmake`
+```
+set(OPENGLES2_INCLUDE_DIR "/usr/include")
+```
+5. `nano es-core/src/Window.cpp`
+```
+Line 12: #define HAVE_INTL
+```
+6. `nano es-app/src/services/HttpServerThread.cpp`
+```
+Line xxx: #define HAVE_INTL
+```
+7. `cmake -DGLES2=ON -DBATOCERA=1 .`
