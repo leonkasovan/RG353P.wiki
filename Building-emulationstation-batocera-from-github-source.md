@@ -22,3 +22,13 @@ Line xxx: #define HAVE_INTL
 7. `cmake -DGLES2=ON -DBATOCERA=1 .`
 8. `make`
 9. sftp root@192.168.1.x; put emulationstation
+
+## In Device RG353P
+1. `ssh root@192.168.1.x`
+2. `killall emulationstation`
+3. `ln -s anbernic.conf batocera.conf`
+4. `cd /usr/bin`
+5. `ln -s anbernic-info batocera-info`
+6. `ln -s anbernic-config batocera-config`
+7. `ln -s anbernic-store batocera-store`
+x. run custom `emulationstation`
