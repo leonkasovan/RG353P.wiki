@@ -30,5 +30,5 @@ Line xxx: #define HAVE_INTL
 4. `cd /usr/bin`
 5. `ln -s anbernic-info batocera-info`
 6. `ln -s anbernic-config batocera-config`
-7. `ln -s anbernic-store batocera-store`
+7. `ln -s anbernic-store batocera-store`  
 x. run custom `emulationstation`
