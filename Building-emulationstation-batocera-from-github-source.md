@@ -32,4 +32,4 @@ Line xxx: #define HAVE_INTL
 6. `ln -s anbernic-config batocera-config`
 7. `ln -s anbernic-store batocera-store`
 8. `ln -s anbernic-es-swissknife batocera-es-swissknife`
-`x. run custom `emulationstation`
+x. run custom `./emulationstation`
