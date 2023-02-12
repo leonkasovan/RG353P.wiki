@@ -1,3 +1,4 @@
+## In Raspberry Pi
 1. `git clone --recursive https://github.com/batocera-linux/batocera-emulationstation.git`
 2. `cd batocera-emulationstation`
 3. `nano CMakeList.txt` 
@@ -19,3 +20,5 @@ Line 12: #define HAVE_INTL
 Line xxx: #define HAVE_INTL
 ```
 7. `cmake -DGLES2=ON -DBATOCERA=1 .`
+8. `make`
+9. sftp root@192.168.1.x; put emulationstation
