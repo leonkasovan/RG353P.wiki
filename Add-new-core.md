@@ -13,6 +13,8 @@ mupen64plus-next_libretro.so
 # Register system to emulationstation
 `nano /userdata/system/configs/emulationstation/es_systems_nds.cfg`   
 ```
+<?xml version="1.0" encoding="UTF-8"?>
+<systemList>
 <system>
 	<fullname>Nintendo DS</fullname>
 	<name>nds</name>
@@ -33,4 +35,5 @@ mupen64plus-next_libretro.so
 	</emulator>
 	</emulators>
 </system>
+</systemList>
 ```
