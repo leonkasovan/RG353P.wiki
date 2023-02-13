@@ -37,3 +37,23 @@ mupen64plus-next_libretro.so
 </system>
 </systemList>
 ```
+
+Add system non libretro-core   
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<systemList>
+        <system>
+                <fullname>Love2D Games</fullname>
+                <name>love</name>
+                <manufacturer>love2d.org</manufacturer>
+                <release>2022</release>
+                <hardware>port</hardware>
+                <path>/storage/roms/love</path>
+                <extension>.zip .love</extension>
+                <command>/userdata/roms/love/RunLove.sh %ROM%</command>
+                <platform>ports</platform>
+                <theme>ports</theme>
+                <group>ports</group>
+        </system>
+</systemList>
+```
