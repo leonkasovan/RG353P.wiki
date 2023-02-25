@@ -19,7 +19,7 @@ Line 12: #define HAVE_INTL
 ```
 Line xxx: #define HAVE_INTL
 ```
-7. `cmake -DGLES2=ON -DBATOCERA=1 -DSCREENSCRAPER_DEV_LOGIN="devid=leonkasovan&devpassword=rikadanR1" -DSCREENSCRAPER_SOFTNAME="MyBuildEmulationStation" .`
+7. `cmake -DGLES2=ON -DBATOCERA=1 -DSCREENSCRAPER_DEV_LOGIN="devid=jelos&devpassword=jelos" -DSCREENSCRAPER_SOFTNAME="MyBuildEmulationStation" .`
 8. `make`
 9. sftp root@192.168.1.x; put emulationstation
 
