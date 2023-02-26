@@ -4,6 +4,10 @@ Screenshot will be saved in `/userdata/screenshots`
 Source:
 https://retropie.org.uk/docs/Take-and-Scrape-Your-Own-Screenshots/
 
+
+<command>/path/to/runcommand-onstart.sh; python /usr/lib/python2.7/site-packages/configgen/emulatorlauncher.pyc %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -emulator %EMULATOR% -core %CORE% -ratio %RATIO%; /path/to/runcommand-onend.sh</command>
+
+**NOT USED**  
 edit: /usr/bin/anbernic-screenshot
 ```
 #!/bin/sh
