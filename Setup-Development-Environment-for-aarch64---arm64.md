@@ -1,0 +1,52 @@
+# Setup Windows Subsystem for Linux (WSL) for Windows 10/11
+1. Setting BIOS for supporting virtualization   
+Gigabyte BIOS Motherboard (press DEL when booting):   
+`M.I.T -> Advanced Frequency Settings -> Advanced CPU Core Settings -> SVM Mode : Enabled`
+2. Download and install [DEBIAN](https://www.microsoft.com/store/productId/9MSVKQC78PK6) Linux Distro in Microsoft Store or   
+use command line: `wsl --install --distribution Debian`
+3. Run linux env via Win+S: `wsl`  
+4. (Optional) Unregister and delete Linux Distro: `wslconfig /u Debian`
+
+# Install Development Environment for aarch64 / arm64
+1. Update package manager tools
+`sudo apt update`  
+`sudo apt upgrade`  
+2. Add package support for aarch64/arm64  
+`sudo dpkg --add-architecture arm64`
+3. Edit package source list  
+`sudo nano /etc/apt/sources.list`  
+> deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye main  
+> deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye-updates main  
+> deb [arch=amd64,arm64] http://security.debian.org/debian-security bullseye-security main  
+> deb [arch=amd64,arm64] http://ftp.debian.org/debian bullseye-backports main  
+
+# Adding Library for Development
+`sudo apt install libsdl2-dev:arm64`  
+`sudo apt install libsdl2-mixer-dev:arm64`  
+`sudo apt install libfreetype-dev:arm64`  
+`sudo apt install libfreeimage-dev:arm64`  
+`sudo apt install libopengl-dev:arm64`  
+`sudo apt install libcurl3-openssl-dev:arm64`  
+`sudo apt install libgl1-mesa-dev:arm64`  
+`sudo apt install libgles-dev:arm64`  
+`sudo apt install rapidjson-dev:arm64`  
+
+# CMake for cross compile aarch64
+`nano CMakeLists.txt`
+cmake_minimum_required(VERSION 2.8)
+`set(CMAKE_SYSTEM_NAME Linux)`
+`set(CMAKE_SYSTEM_PROCESSOR aarch64)`
+`set(CMAKE_C_COMPILER "aarch64-linux-gnu-gcc")`
+`set(CMAKE_CXX_COMPILER "aarch64-linux-gnu-g++")`
+`set(CMAKE_C_FLAGS "-march=armv8-a -mtune=cortex-a55")`
+`set(CMAKE_CXX_FLAGS "-march=armv8-a -mtune=cortex-a55")`
+`set(CMAKE_SYSROOT "")`
+`set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")`
+`set(ENV{PKG_CONFIG_DIR} "")`
+`set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/pkgconfig")`
+`set(ENV{PKG_CONFIG_SYSROOT_DIR} ${CMAKE_SYSROOT})`
+`set(GLES2 ON)`
+`set(SCREENSCRAPER_DEV_LOGIN "devid=jelos&devpassword=jelos")`
+`set(SCREENSCRAPER_SOFTNAME "MyBuildEmulationStation")`
+`set(OPENGLES2_INCLUDE_DIR "/usr/include")`
+`add_definitions(-DHAVE_INTL)`
