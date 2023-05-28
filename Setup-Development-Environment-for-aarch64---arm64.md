@@ -5,8 +5,7 @@ Gigabyte BIOS Motherboard (press DEL when booting):
 `M.I.T -> Advanced Frequency Settings -> Advanced CPU Core Settings -> SVM Mode : Enabled`
 2. Download and install [DEBIAN](https://www.microsoft.com/store/productId/9MSVKQC78PK6) Linux Distro in Microsoft Store or   
 use command line: `wsl --install --distribution Debian`
-3. Run linux env via Win+S: `wsl`  
-4. (Optional) Install cmake `sudo apt install cmake`  
+3. Run linux env via Win+S: `wsl`   
 
 # Install Development Environment for aarch64 / arm64
 1. Add package support for aarch64/arm64  
@@ -20,6 +19,7 @@ use command line: `wsl --install --distribution Debian`
 > deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye-updates main  
 > deb [arch=amd64,arm64] http://security.debian.org/debian-security bullseye-security main  
 > deb [arch=amd64,arm64] http://ftp.debian.org/debian bullseye-backports main  
+4. **(Optional)** Install cmake `sudo apt install cmake` 
 
 # Adding Library for Development
 ```
