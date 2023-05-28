@@ -21,32 +21,36 @@ use command line: `wsl --install --distribution Debian`
 > deb [arch=amd64,arm64] http://ftp.debian.org/debian bullseye-backports main  
 
 # Adding Library for Development
-`sudo apt install libsdl2-dev:arm64`  
-`sudo apt install libsdl2-mixer-dev:arm64`  
-`sudo apt install libfreetype-dev:arm64`  
-`sudo apt install libfreeimage-dev:arm64`  
-`sudo apt install libopengl-dev:arm64`  
-`sudo apt install libcurl3-openssl-dev:arm64`  
-`sudo apt install libgl1-mesa-dev:arm64`  
-`sudo apt install libgles-dev:arm64`  
-`sudo apt install rapidjson-dev:arm64`  
+```
+sudo apt install libsdl2-dev:arm64
+sudo apt install libsdl2-mixer-dev:arm64
+sudo apt install libfreetype-dev:arm64
+sudo apt install libfreeimage-dev:arm64
+sudo apt install libopengl-dev:arm64
+sudo apt install libcurl3-openssl-dev:arm64
+sudo apt install libgl1-mesa-dev:arm64
+sudo apt install libgles-dev:arm64
+sudo apt install rapidjson-dev:arm64
+```
 
 # CMake for cross compile aarch64
 `nano CMakeLists.txt`
-cmake_minimum_required(VERSION 2.8)
-`set(CMAKE_SYSTEM_NAME Linux)`
-`set(CMAKE_SYSTEM_PROCESSOR aarch64)`
-`set(CMAKE_C_COMPILER "aarch64-linux-gnu-gcc")`
-`set(CMAKE_CXX_COMPILER "aarch64-linux-gnu-g++")`
-`set(CMAKE_C_FLAGS "-march=armv8-a -mtune=cortex-a55")`
-`set(CMAKE_CXX_FLAGS "-march=armv8-a -mtune=cortex-a55")`
-`set(CMAKE_SYSROOT "")`
-`set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")`
-`set(ENV{PKG_CONFIG_DIR} "")`
-`set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/pkgconfig")`
-`set(ENV{PKG_CONFIG_SYSROOT_DIR} ${CMAKE_SYSROOT})`
-`set(GLES2 ON)`
-`set(SCREENSCRAPER_DEV_LOGIN "devid=jelos&devpassword=jelos")`
-`set(SCREENSCRAPER_SOFTNAME "MyBuildEmulationStation")`
-`set(OPENGLES2_INCLUDE_DIR "/usr/include")`
-`add_definitions(-DHAVE_INTL)`
+> cmake_minimum_required(VERSION 2.8)  
+> set(CMAKE_SYSTEM_NAME Linux)  
+> set(CMAKE_SYSTEM_PROCESSOR aarch64)  
+> set(CMAKE_C_COMPILER "aarch64-linux-gnu-gcc")  
+> set(CMAKE_CXX_COMPILER "aarch64-linux-gnu-g++")  
+> set(CMAKE_C_FLAGS "-march=armv8-a -mtune=cortex-a55")  
+> set(CMAKE_CXX_FLAGS "-march=armv8-a -mtune=cortex-a55")  
+> set(CMAKE_SYSROOT "")  
+> set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")  
+> set(ENV{PKG_CONFIG_DIR} "")  
+> set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/pkgconfig")  
+> set(ENV{PKG_CONFIG_SYSROOT_DIR} ${CMAKE_SYSROOT})  
+> set(GLES2 ON)  
+> set(SCREENSCRAPER_DEV_LOGIN "devid=jelos&devpassword=jelos")  
+> set(SCREENSCRAPER_SOFTNAME "MyBuildEmulationStation")  
+> set(OPENGLES2_INCLUDE_DIR "/usr/include")  
+> add_definitions(-DHAVE_INTL)  
+> ...
+> ...
