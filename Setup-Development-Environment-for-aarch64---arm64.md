@@ -42,7 +42,6 @@ export PKG_CONFIG_SYSROOT_DIR=""
 pkg-config --cflags --libs libcurl
 ```
 
-pkg-config --cflags --libs libcurl
 # CMake for cross compiling aarch64
 `nano CMakeLists.txt`
 > cmake_minimum_required(VERSION 2.8)  
@@ -62,5 +61,5 @@ pkg-config --cflags --libs libcurl
 > set(SCREENSCRAPER_SOFTNAME "MyBuildEmulationStation")  
 > set(OPENGLES2_INCLUDE_DIR "/usr/include")  
 > add_definitions(-DHAVE_INTL)  
-> ...
-> ...
+> ...  
+> ...  
