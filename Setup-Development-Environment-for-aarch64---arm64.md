@@ -8,12 +8,12 @@ use command line: `wsl --install --distribution Debian`
 4. (Optional) Unregister and delete Linux Distro: `wslconfig /u Debian`
 
 # Install Development Environment for aarch64 / arm64
-1. Update package manager tools
+1. Update package manager tools  
 `sudo apt update`  
 `sudo apt upgrade`  
 2. Add package support for aarch64/arm64  
 `sudo dpkg --add-architecture arm64`
-3. Edit package source list  
+3. **(Optional)** Edit package source list  
 `sudo nano /etc/apt/sources.list`  
 > deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye main  
 > deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye-updates main  
