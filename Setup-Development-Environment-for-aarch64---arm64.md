@@ -33,7 +33,17 @@ sudo apt install libgles-dev:arm64
 sudo apt install rapidjson-dev:arm64
 ```
 
-# CMake for cross compile aarch64
+# pkg-config for cross compiling aarch64
+```
+pkg-config --cflags --libs libcurl
+export PKG_CONFIG_DIR=""
+export PKG_CONFIG_LIBDIR="/usr/lib/aarch64-linux-gnu/pkgconfig"
+export PKG_CONFIG_SYSROOT_DIR=""
+pkg-config --cflags --libs libcurl
+```
+
+pkg-config --cflags --libs libcurl
+# CMake for cross compiling aarch64
 `nano CMakeLists.txt`
 > cmake_minimum_required(VERSION 2.8)  
 > set(CMAKE_SYSTEM_NAME Linux)  
