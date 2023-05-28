@@ -19,7 +19,8 @@ use command line: `wsl --install --distribution Debian`
 > deb [arch=amd64,arm64] http://deb.debian.org/debian bullseye-updates main  
 > deb [arch=amd64,arm64] http://security.debian.org/debian-security bullseye-security main  
 > deb [arch=amd64,arm64] http://ftp.debian.org/debian bullseye-backports main  
-4. **(Optional)** Install cmake `sudo apt install cmake` 
+4. Install GCC `sudo apt install gcc-10-aarch64-linux-gnu`  
+5. **(Optional)** Install cmake `sudo apt install cmake` 
 
 # Adding Library for Development
 ```
