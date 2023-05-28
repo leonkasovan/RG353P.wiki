@@ -1,11 +1,12 @@
 # Setup Windows Subsystem for Linux (WSL) for Windows 10/11
+0. (Optional) Unregister and delete Linux Distro: `wslconfig /u Debian`  
 1. Setting BIOS for supporting virtualization   
 Gigabyte BIOS Motherboard (press DEL when booting):   
 `M.I.T -> Advanced Frequency Settings -> Advanced CPU Core Settings -> SVM Mode : Enabled`
 2. Download and install [DEBIAN](https://www.microsoft.com/store/productId/9MSVKQC78PK6) Linux Distro in Microsoft Store or   
 use command line: `wsl --install --distribution Debian`
 3. Run linux env via Win+S: `wsl`  
-4. (Optional) Unregister and delete Linux Distro: `wslconfig /u Debian`
+4. (Optional) Install cmake `sudo apt install cmake`  
 
 # Install Development Environment for aarch64 / arm64
 1. Add package support for aarch64/arm64  
