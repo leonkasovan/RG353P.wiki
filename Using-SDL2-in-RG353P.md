@@ -1,7 +1,9 @@
 
-Using Joystick
+Using Joystick  
 
-Joystick Event:
+Name: retrogame_joypad  
+Joystick Event:  
+```
 Button Up: 13
 Button Right: 16
 Button Down: 14
@@ -20,4 +22,5 @@ R2: 7
 Select: 8
 Start: 9
 Func: 10
+```
 
