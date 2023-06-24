@@ -76,11 +76,11 @@ sudo nano /etc/profile export PATH=$PATH:/usr/local/go/bin
 ```
 5. Restart WSL shell and test go  
 `go version`
-6. Install needed libraries for development:  
-`sudo apt install libsdl2-dev`
+6. Install needed libraries for target host arm64:  
+`sudo apt install libsdl2-dev:arm64`
 
 Create go project:  
-1. 'mkdir go-project-1 && cd go-project-1'
-2. 'nano main.go' (copy paste from sample go hello world)
-3. 'go mod init go-project-1'
-4. 'CGO_ENABLED=1 CC=aarch64-linux-gnu-gcc GOOS=linux GOARCH=arm64 go build -trimpath -x -ldflags "-s -w -trimpath"'
+1. `mkdir go-project-1 && cd go-project-1`
+2. `nano main.go` (copy paste from sample go hello world)
+3. `go mod init go-project-1`
+4. `CGO_ENABLED=1 CC=aarch64-linux-gnu-gcc GOOS=linux GOARCH=arm64 go build -trimpath -x -ldflags "-s -w -trimpath"`
