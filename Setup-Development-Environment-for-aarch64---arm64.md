@@ -72,7 +72,9 @@ pkg-config --cflags --libs libcurl
 2. Open WSL shell  
 ```
 sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.20.5.linux-amd64.tar.gz
-sudo nano /etc/profile export PATH=$PATH:/usr/local/go/bin
+sudo nano /etc/profile; export PATH=$PATH:/usr/local/go/bin
+sudo ln -s /usr/local/go/bin/go /usr/bin/go
+
 ```
 5. Restart WSL shell and test go  
 `go version`
@@ -83,4 +85,4 @@ Create go project:
 1. `mkdir go-project-1 && cd go-project-1`
 2. `nano main.go` (copy paste from sample go hello world)
 3. `go mod init go-project-1`
-4. `CGO_ENABLED=1 CC=aarch64-linux-gnu-gcc GOOS=linux GOARCH=arm64 go build -trimpath -x -ldflags "-s -w -trimpath"`
+4. `CGO_ENABLED=1 CC=aarch64-linux-gnu-gcc GOOS=linux GOARCH=arm64 go build -trimpath -x -ldflags "-s -w"`
