@@ -8,8 +8,10 @@ use command line: `wsl --install --distribution Debian`
 3. Run linux env via Win+S: `wsl`   
 
 # Install Development Environment for aarch64 / arm64
-1. Add package support for aarch64/arm64  
+1a. Add package support for aarch64/arm64  
 `sudo dpkg --add-architecture arm64`
+1b. Add package support for w64  
+`sudo dpkg --add-architecture i386`
 2. Update package manager tools  
 `sudo apt update`  
 `sudo apt upgrade`  
@@ -33,6 +35,8 @@ sudo apt install libcurl3-openssl-dev:arm64
 sudo apt install libgl1-mesa-dev:arm64
 sudo apt install libgles-dev:arm64
 sudo apt install rapidjson-dev:arm64
+
+sudo apt install libsdl2-dev:i386
 ```
 
 # pkg-config for cross compiling aarch64
