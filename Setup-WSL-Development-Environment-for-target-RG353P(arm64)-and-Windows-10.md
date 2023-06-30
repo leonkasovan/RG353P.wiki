@@ -9,9 +9,9 @@ use command line: `wsl --install --distribution Debian`
 
 # Install Development Environment for aarch64 / arm64
 1a. Add package support for aarch64/arm64  
-`sudo dpkg --add-architecture arm64`
+`sudo dpkg --add-architecture arm64`  
 1b. Add package support for w64  
-`sudo dpkg --add-architecture i386`
+`sudo dpkg --add-architecture i386`  
 2. Update package manager tools  
 `sudo apt update`  
 `sudo apt upgrade`  
