@@ -48,6 +48,15 @@ export PKG_CONFIG_SYSROOT_DIR=""
 pkg-config --cflags --libs libcurl
 ```
 
+# pkg-config for cross compiling i386
+```
+pkg-config --cflags --libs libcurl
+export PKG_CONFIG_DIR=""
+export PKG_CONFIG_LIBDIR="/usr/lib/i386-linux-gnu/pkgconfig"
+export PKG_CONFIG_SYSROOT_DIR=""
+pkg-config --cflags --libs libcurl
+```
+
 # CMake for cross compiling aarch64
 `nano CMakeLists.txt`
 > cmake_minimum_required(VERSION 2.8)  
