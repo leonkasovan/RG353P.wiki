@@ -8,10 +8,8 @@ use command line: `wsl --install --distribution Debian`
 3. Run linux env via Win+S: `wsl`   
 
 # Install Development Environment for aarch64 / arm64
-1a. Add package support for aarch64/arm64  
+1. Add package support for aarch64/arm64  
 `sudo dpkg --add-architecture arm64`  
-1b. Add package support for w64  
-`sudo dpkg --add-architecture i386`  
 2. Update package manager tools  
 `sudo apt update`  
 `sudo apt upgrade`  
@@ -35,8 +33,31 @@ sudo apt install libcurl3-openssl-dev:arm64
 sudo apt install libgl1-mesa-dev:arm64
 sudo apt install libgles-dev:arm64
 sudo apt install rapidjson-dev:arm64
+```
+# Makefile for cross compiling aarch64  
+```Makefile
+# Build setup for arm64 in WSL2
+export PKG_CONFIG_DIR=""
+export PKG_CONFIG_LIBDIR="/usr/lib/aarch64-linux-gnu/pkgconfig"
+export PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig"
+export PKG_CONFIG_SYSROOT_DIR=""
 
-sudo apt install libsdl2-dev:i386
+TARGET = EnhancedFileManager
+CC = aarch64-linux-gnu-g++
+SDL2_CONFIG = pkg-config sdl2,SDL2_ttf,SDL2_image
+SRC = $(wildcard src/*.cpp)
+OBJ = $(patsubst %cpp,%o,$(SRC))
+COMPILER_FLAGS =  $(shell $(SDL2_CONFIG) --cflags) -Wall -pedantic -Wfatal-errors "
+LINKER_FLAGS = $(shell $(SDL2_CONFIG) --libs) -s -w
+
+all : $(OBJ)
+	$(CC) $(OBJ) -o $(TARGET) $(LINKER_FLAGS)
+
+%.o:%.cpp
+	$(CC) -c $< -o $@ $(COMPILER_FLAGS)
+
+clean :
+	rm -f $(OBJ) $(TARGET)
 ```
 
 # pkg-config for cross compiling aarch64
@@ -44,15 +65,6 @@ sudo apt install libsdl2-dev:i386
 pkg-config --cflags --libs libcurl
 export PKG_CONFIG_DIR=""
 export PKG_CONFIG_LIBDIR="/usr/lib/aarch64-linux-gnu/pkgconfig"
-export PKG_CONFIG_SYSROOT_DIR=""
-pkg-config --cflags --libs libcurl
-```
-
-# pkg-config for cross compiling i386
-```
-pkg-config --cflags --libs libcurl
-export PKG_CONFIG_DIR=""
-export PKG_CONFIG_LIBDIR="/usr/lib/i386-linux-gnu/pkgconfig"
 export PKG_CONFIG_SYSROOT_DIR=""
 pkg-config --cflags --libs libcurl
 ```
