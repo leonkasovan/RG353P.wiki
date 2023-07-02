@@ -36,12 +36,6 @@ sudo apt install rapidjson-dev:arm64
 ```
 # Makefile for cross compiling aarch64  
 ```Makefile
-# Build setup for arm64 in WSL2
-export PKG_CONFIG_DIR=""
-export PKG_CONFIG_LIBDIR="/usr/lib/aarch64-linux-gnu/pkgconfig"
-export PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig"
-export PKG_CONFIG_SYSROOT_DIR=""
-
 TARGET = EnhancedFileManager
 CC = aarch64-linux-gnu-g++
 SDL2_CONFIG = pkg-config sdl2,SDL2_ttf,SDL2_image
@@ -59,6 +53,8 @@ all : $(OBJ)
 clean :
 	rm -f $(OBJ) $(TARGET)
 ```
+
+`PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" make`  
 
 # pkg-config for cross compiling aarch64
 ```
