@@ -11,16 +11,9 @@ to
 Server = https://store.batocera.org/
 ```
 
-edit `nano /usr/bin/anbernic-store`   
-from   
-```
-"list")
-        if test ! -e /userdata/system/pacman/db/sync/anbernic.db
-```
-to   
-```
-"list")
-        if test ! -e /userdata/system/pacman/db/sync/batocera.db
+```bash
+cd /userdata/system/pacman/db/sync
+ln -s anbernic.db batocera.db
 ```
 
 ### Fix Theme Downloader
