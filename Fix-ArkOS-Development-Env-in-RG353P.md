@@ -1,5 +1,5 @@
 After install ArkOS.  
-Enable Remote.  
+Enable Remote. `ssh ark@192.168.1.15` (password: ark)  
 
 Optional  
 ```bash
