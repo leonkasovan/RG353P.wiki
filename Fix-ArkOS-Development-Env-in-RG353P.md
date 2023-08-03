@@ -10,6 +10,10 @@ apt-file search stdio.h
 
 Fix:  
 ```bash
+wget https://github.com/christianhaitian/arkos/raw/main/Headers/install_headers.sh
+chmod 777 install_headers.sh
+./install_headers.sh
+
 sudo apt install --reinstall libc6-dev 
 sudo apt install --reinstall libstdc++-9-dev 
 sudo apt install --reinstall linux-libc-dev
