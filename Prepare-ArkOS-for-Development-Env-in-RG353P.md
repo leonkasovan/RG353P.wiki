@@ -3,8 +3,9 @@ Enable Remote. `ssh ark@192.168.1.15` (password: ark)
 
 Optional  
 ```bash
+sudo apt update
 sudo apt install apt-file
-apt-file update
+sudo apt-file update
 apt-file search stdio.h
 ```
 
