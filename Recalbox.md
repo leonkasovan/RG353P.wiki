@@ -6,7 +6,13 @@ https://gitlab.com/recalbox/recalbox
 export ARCH="rg353x"
 git clone https://gitlab.com/recalbox/recalbox.git recalbox-${ARCH}
 cd recalbox-${ARCH}
+
 ./scripts/linux/recaldocker.sh make "recalbox-${ARCH}_defconfig" && make menuconfig
+  choose:
+  Target packages -> Shell and utilitie -> file
+  Target packages -> System tools -> psmisc
+  Target packages -> Text editors and viewers -> mc
+
 ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
