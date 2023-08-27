@@ -1,7 +1,7 @@
 Source:  
 https://gitlab.com/recalbox/recalbox  
 
-**Build recalbox image:  
+## Build recalbox image:  
 ```shell
 export ARCH="rg353x"
 export RECALBOX_VERSION="9.1-Pulstar"
@@ -16,20 +16,23 @@ cd recalbox-${ARCH}
     Target packages -> System tools -> psmisc
     Target packages -> Text editors and viewers -> mc
   make
-
-./scripts/linux/recaldocker.sh
+  exit
+OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
 
-**Editing and rebuilt a package:  
+## Editing and rebuilt a package:  
 ```shell
 nano projects/frontend/es-app/src/MainRunner.cpp
 rm -r output/build/recalbox-emulationstation2-custom
-./scripts/linux/recaldocker.sh
+./scripts/linux/recaldocker.sh bash
+  make
+  exit
+OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
 
-**TODO
+## TODO
 1. Disable automatic OS update
 2. Turn off music in ES
 3. Disable splash
