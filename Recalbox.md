@@ -4,6 +4,7 @@ https://gitlab.com/recalbox/recalbox
 **Build recalbox image:  
 ```shell
 export ARCH="rg353x"
+export RECALBOX_VERSION="9.1-Pulstar"
 git clone https://gitlab.com/recalbox/recalbox.git recalbox-${ARCH}
 cd recalbox-${ARCH}
 
