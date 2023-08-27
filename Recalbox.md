@@ -1,6 +1,7 @@
 Source:  
 https://gitlab.com/recalbox/recalbox  
 
+**Build recalbox image:  
 ```shell
 export ARCH="rg353x"
 git clone https://gitlab.com/recalbox/recalbox.git recalbox-${ARCH}
@@ -10,10 +11,17 @@ cd recalbox-${ARCH}
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
 
-Editing and rebuilt a package:  
+**Editing and rebuilt a package:  
 ```shell
 nano projects/frontend/es-app/src/MainRunner.cpp
 rm -r output/build/recalbox-emulationstation2-custom
 ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
+
+**TODO
+1. Disable automatic OS update
+2. Turn off music in ES
+3. Disable splash
+4. Change Storage Device to 2nd-Slot sdcard
+5. Setting WIFI
