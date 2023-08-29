@@ -39,6 +39,16 @@ cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
 rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --exclude .bzr --exclude CVS /home/ark/recalbox-rg353x/buildroot/../projects/frontend/ /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
 make
 ```
+
+## Install emulationstation binary to device (after sftp)
+```shell
+es stop
+mount -o remount,rw /
+mv emulationstation /usr/bin/emulationstation
+chmod a+x /usr/bin/emulationstation
+es start
+```
+
 ## TODO
 1. Disable automatic OS update
 2. Turn off music in ES
