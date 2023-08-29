@@ -32,15 +32,17 @@ OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
 ```
 
-## Editing and rebuilt emulationstation package:  
+## Editing and rebuilt emulationstation package (inside docker):  
 ```shell
-nano /home/ark/recalbox-rg353x/projects/frontend/es-app/src/usernotifications/NotificationManager.cpp (OR edit via VSCODE)
-cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
-rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --exclude .bzr --exclude CVS /home/ark/recalbox-rg353x/buildroot/../projects/frontend/ /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
-make
+./scripts/linux/recaldocker.sh bash #enter docker
+
+  nano /home/ark/recalbox-rg353x/projects/frontend/es-app/src/usernotifications/NotificationManager.cpp (OR edit via VSCODE)
+  cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
+  rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --exclude .bzr --exclude CVS /home/ark/recalbox-rg353x/buildroot/../projects/frontend/ /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
+  make
 ```
 
-## Install emulationstation binary to device (after sftp)
+## Install emulationstation binary in device (after sftp)
 ```shell
 es stop
 mount -o remount,rw /
