@@ -35,7 +35,7 @@ cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox
 ## Editing and rebuilt emulationstation package (inside docker):  
 ```shell
 ./scripts/linux/recaldocker.sh bash #enter docker
-
+  TZ='Asia/Jakarta'; export TZ
   nano /home/ark/recalbox-rg353x/projects/frontend/es-app/src/usernotifications/NotificationManager.cpp (OR edit via VSCODE)
   cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
   rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --exclude .bzr --exclude CVS /home/ark/recalbox-rg353x/buildroot/../projects/frontend/ /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
