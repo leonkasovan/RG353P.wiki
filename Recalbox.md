@@ -51,6 +51,9 @@ chmod a+x /usr/bin/emulationstation
 es start
 ```
 
+for monitoring log  
+`tail -f -s 1 /recalbox/share/system/logs/frontend.log` 
+
 ## TODO
 1. Disable automatic OS update
 2. Turn off music in ES
