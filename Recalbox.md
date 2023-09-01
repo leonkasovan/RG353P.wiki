@@ -12,9 +12,11 @@ cd recalbox-${ARCH}
   make recalbox-rg353x_defconfig
   make menuconfig
   choose:
-    Target packages -> Shell and utilitie -> file
-    Target packages -> System tools -> psmisc
-    Target packages -> Text editors and viewers -> mc
+    Target packages > Shell and utilitie > file
+    Target packages > System tools > psmisc
+    Target packages > Text editors and viewers > mc
+    Target packages > Interpreter languages and scripting > Lua libraries/modules : luasocket, luafilesystem, lua-cjson, lua-curl
+    System configuration: Enable root login with password (linux)
   make
   exit
 OR ./scripts/linux/recaldocker.sh
@@ -56,8 +58,11 @@ for monitoring log
 `tail -f -s 1 /recalbox/share/system/logs/frontend.log` 
 
 ## TODO
-1. Disable automatic OS update
-2. Turn off music in ES
-3. Disable splash
-4. Change Storage Device to 2nd-Slot sdcard
-5. Setting WIFI
+1. Disable automatic OS update  
+2. Turn off music in ES  
+3. Disable splash  
+4. Change Storage Device to 2nd-Slot sdcard  
+5. Setting WIFI  
+
+## Custom Firmware by myself  
+1. Add scrape local (screenshot)  
