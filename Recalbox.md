@@ -66,3 +66,5 @@ for monitoring log
 
 ## Custom Firmware by myself  
 1. Add scrape local (screenshot)  
+2. Fix event for custom script
+3. Add lua support for scripting in ES Event
