@@ -70,3 +70,4 @@ for monitoring log
 3. Add lua support for scripting in ES Event
 4. Fix icon no_image
 5. Enable / Disable splash screen
+6. Speed up boot: disable few process at boot
