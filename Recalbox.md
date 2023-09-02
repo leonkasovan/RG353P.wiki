@@ -17,7 +17,7 @@ cd recalbox-${ARCH}
     Target packages > Text editors and viewers > mc
     Target packages > Interpreter languages and scripting > Lua libraries/modules : luasocket, luafilesystem, lua-cjson, lua-curl
     System configuration: Enable root login with password (linux)
-  make
+  make BR2_DL_DIR="/share/dl"
   exit
 OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
@@ -28,7 +28,7 @@ cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox
 nano projects/frontend/es-app/src/MainRunner.cpp
 rm -r output/build/recalbox-emulationstation2-custom
 ./scripts/linux/recaldocker.sh bash
-  make
+  make BR2_DL_DIR="/share/dl"
   exit
 OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
@@ -42,7 +42,7 @@ touch projects/frontend/es-app/src/guis/menus/GuiMenuBase.cpp
 # nano /home/ark/recalbox-rg353x/projects/frontend/es-app/src/usernotifications/NotificationManager.cpp (OR edit via VSCODE)
 cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
 rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --exclude .bzr --exclude CVS /home/ark/recalbox-rg353x/buildroot/../projects/frontend/ /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
-make
+make BR2_DL_DIR="/share/dl"
 ```
 
 ## Install emulationstation binary in device (after sftp)
