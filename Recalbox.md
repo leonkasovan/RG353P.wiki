@@ -63,6 +63,7 @@ for monitoring log
 3. Disable splash  
 4. Change Storage Device to 2nd-Slot sdcard  
 5. Setting WIFI  
+6. Speed up boot: disable few process at boot  
 
 ## Custom Firmware by myself  
 1. Add scrape local (screenshot)  
@@ -70,4 +71,5 @@ for monitoring log
 3. Add lua support for scripting in ES Event
 4. Fix icon no_image
 5. Enable / Disable splash screen
-6. Speed up boot: disable few process at boot
+6. Add log viewer
+7. Simplify menu
