@@ -14,6 +14,7 @@ cd recalbox-${ARCH}
   choose:
     Target packages > Shell and utilitie > file
     Target packages > System tools > psmisc
+    Target packages > Development tools > binutils (binaries)
     Target packages > Text editors and viewers > mc
     Target packages > Interpreter languages and scripting > Lua libraries/modules : luasocket, luafilesystem, lua-cjson, lua-curl
     System configuration: Enable root login with password (linux)
