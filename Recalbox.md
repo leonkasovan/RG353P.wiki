@@ -58,6 +58,14 @@ es start
 for monitoring log  
 `tail -f -s 1 /recalbox/share/system/logs/frontend.log` 
 
+check 
+```
+cat /recalbox/share/system/logs/es_event_script.log
+ls -l /recalbox/share/roms/fbneo/media/images/
+cat /recalbox/share/roms/fbneo/gamelist.xml | grep image
+nano /recalbox/share/roms/fbneo/gamelist.xml
+```
+
 ## TODO
 1. Disable automatic OS update  
 2. Turn off music in ES  
