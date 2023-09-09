@@ -3,6 +3,7 @@ https://gitlab.com/recalbox/recalbox
 
 ## Build recalbox image:  
 ```shell
+export ARCH="rpi4_64"
 export ARCH="rg353x"
 export RECALBOX_VERSION="9.1-Pulstar"
 git clone https://gitlab.com/recalbox/recalbox.git recalbox-${ARCH}
