@@ -46,6 +46,26 @@ rsync -vau --chmod=u=rwX,go=rX  --exclude .svn --exclude .git --exclude .hg --ex
 make
 ```
 
+
+## Clone, editing and build emulationstation package (from docker):  
+`./scripts/linux/recaldocker.sh bash #enter docker`
+in docker shell:  
+```shell
+cd /home/ark/recalbox-rg353x/output/build/recalbox-emulationstation2-custom
+7z a recalbox-emulationstation.7z recalbox-emulationstation2-custom
+```
+in host shell:  
+```shell
+cd recalbox-rg353x
+cp recalbox-emulationstation.7z /mnt/f/project
+# extract recalbox-emulationstation.7z
+```
+```shell
+cd recalbox-rg353x
+CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ cmake .
+make -j8
+```
+
 ## Install emulationstation binary in device (after sftp)
 ```shell
 es stop
