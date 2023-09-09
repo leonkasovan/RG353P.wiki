@@ -82,6 +82,7 @@ set(CMAKE_SYSROOT "")
 set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")
 ```
 `CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ cmake .`
+`make -j8`
 
 Below is not needed:  
 > cmake_minimum_required(VERSION 2.8)  
