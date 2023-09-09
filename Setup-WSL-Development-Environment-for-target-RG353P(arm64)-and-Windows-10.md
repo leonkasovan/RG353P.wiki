@@ -4,7 +4,8 @@
 Gigabyte BIOS Motherboard (press DEL when booting):   
 `M.I.T -> Advanced Frequency Settings -> Advanced CPU Core Settings -> SVM Mode : Enabled`
 2. Download and install [DEBIAN](https://www.microsoft.com/store/productId/9MSVKQC78PK6) Linux Distro in Microsoft Store or   
-use command line: `wsl --install --distribution Debian`
+use command line: `wsl --install --distribution Ubuntu-22.04`  
+use command line: `wsl --install --distribution Debian`  
 3. Run linux env via Win+S: `wsl`   
 
 # Install Development Environment for aarch64 / arm64
