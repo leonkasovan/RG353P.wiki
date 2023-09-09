@@ -6,6 +6,8 @@ https://gitlab.com/recalbox/recalbox
 export ARCH="rpi4_64"
 export ARCH="rg353x"
 export RECALBOX_VERSION="9.1-Pulstar"
+export PACKAGE="recalbox-emulationstation2"
+
 git clone https://gitlab.com/recalbox/recalbox.git recalbox-${ARCH}
 cd recalbox-${ARCH}
 
