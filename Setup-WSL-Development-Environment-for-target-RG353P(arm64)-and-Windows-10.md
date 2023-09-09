@@ -67,6 +67,22 @@ pkg-config --cflags --libs libcurl
 
 # CMake for cross compiling aarch64
 `nano CMakeLists.txt`
+```CMakeFile
+project(emulationstation-all)
+set(ENV{PKG_CONFIG_DIR} "")
+set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/pkgconfig")
+set(ENV{PKG_CONFIG_SYSROOT_DIR} ${CMAKE_SYSROOT})
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+set(CMAKE_C_COMPILER "/usr/bin/aarch64-linux-gnu-gcc")
+set(CMAKE_CXX_COMPILER "/usr/bin/aarch64-linux-gnu-g++")
+set(CMAKE_INCLUDE_DIR "/usr/include")
+set(CMAKE_LIBRARY_PATH "/usr/lib/aarch64-linux-gnu")
+set(CMAKE_SYSROOT "")
+set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")
+```
+
+Below is not needed:  
 > cmake_minimum_required(VERSION 2.8)  
 > set(CMAKE_SYSTEM_NAME Linux)  
 > set(CMAKE_SYSTEM_PROCESSOR aarch64)  
@@ -86,6 +102,7 @@ pkg-config --cflags --libs libcurl
 > add_definitions(-DHAVE_INTL)  
 > ...  
 > ...  
+`CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ cmake .`
 
 # Install golang for cross compiling aarch64
 1. Download go binary from https://go.dev/dl/  
