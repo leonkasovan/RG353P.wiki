@@ -81,6 +81,7 @@ set(CMAKE_LIBRARY_PATH "/usr/lib/aarch64-linux-gnu")
 set(CMAKE_SYSROOT "")
 set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")
 ```
+`CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ cmake .`
 
 Below is not needed:  
 > cmake_minimum_required(VERSION 2.8)  
@@ -102,7 +103,6 @@ Below is not needed:
 > add_definitions(-DHAVE_INTL)  
 > ...  
 > ...  
-`CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ cmake .`
 
 # Install golang for cross compiling aarch64
 1. Download go binary from https://go.dev/dl/  
