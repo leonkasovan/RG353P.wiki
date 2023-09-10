@@ -25,6 +25,7 @@ cd recalbox-${ARCH}
   exit
 OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
+cp output/images/recalbox/recalbox-rpi4_64.img.xz /mnt/e/Raspberry/recalbox-rpi4_64.novan.img.xz
 ```
 
 ## Editing and rebuilt a package:  
@@ -36,6 +37,7 @@ rm -r output/build/recalbox-emulationstation2-custom
   exit
 OR ./scripts/linux/recaldocker.sh
 cp output/images/recalbox/recalbox-rg353x.img.xz /mnt/e/Anbernic/RG353P/recalbox-rg353x-dev.img.xz
+cp output/images/recalbox/recalbox-rpi4_64.img.xz /mnt/e/Raspberry/recalbox-rpi4_64.novan.img.xz
 ```
 
 ## Editing and rebuilt emulationstation package (inside docker):  
