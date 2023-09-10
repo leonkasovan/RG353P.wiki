@@ -1,6 +1,12 @@
 Source:  
 https://gitlab.com/recalbox/recalbox  
 
+## Preparing docker image:
+Build docker image (once): `docker build -t "recalbox-dev" .`  
+Edit launcher without building docker image again and again:  
+`nano /home/ark/recalbox-rpi4_64/scripts/linux/recaldocker.sh`  
+Remove this line: `docker build -t "recalbox-dev" .`  
+
 ## Build recalbox image:  
 ```shell
 export ARCH="rpi4_64"
