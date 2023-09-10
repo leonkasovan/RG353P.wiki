@@ -91,6 +91,16 @@ cat /recalbox/share/roms/fbneo/gamelist.xml | grep image
 nano /recalbox/share/roms/fbneo/gamelist.xml
 ```
 
+## Disable tar image
+Edit file recalbox/copy-recalbox-archives.sh and comment these lines.  
+`nano /home/ark/recalbox-rpi4_64/board/recalbox/copy-recalbox-archives.sh`
+```bash
+# generate recalbox.tar.xz (formerly boot.tar.xz)
+# echo "Generating tar"
+# generate_recalbox_tar_xz "${BINARIES_DIR}/boot-data/" "${RECALBOX_BINARIES_DIR}/recalbox-${RECALBOX_TARGET_LOWER}.tar
+#       { echo "ERROR : unable to create recalbox.tar.xz" && exit 1 ; }
+```
+
 ## TODO
 1. Disable automatic OS update  
 2. Turn off music in ES  
