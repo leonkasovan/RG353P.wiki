@@ -15,11 +15,11 @@ cd recalbox-${ARCH}
   make recalbox-rg353x_defconfig
   make menuconfig
   choose:
-    System configuration: Enable root login with password (linux)
-    Change local time: Asia/Jakarta
+    System configuration: Enable root login with password (linux) **(fail)**
+    Change local time: Asia/Jakarta **(fail)**
     Target packages > Shell and utilitie > file
     Target packages > System tools > psmisc
-    Target packages > Development tools > binutils (binaries)
+    Target packages > Development tools > binutils (binaries) **(fail)**
     Target packages > Text editors and viewers > mc
     Target packages > Interpreter languages and scripting > Lua libraries/modules : luafilesystem, lua-cjson
   make BR2_DL_DIR="/share/dl"
