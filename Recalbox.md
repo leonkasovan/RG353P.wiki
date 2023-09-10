@@ -15,12 +15,13 @@ cd recalbox-${ARCH}
   make recalbox-rg353x_defconfig
   make menuconfig
   choose:
+    System configuration: Enable root login with password (linux)
+    Change local time: Asia/Jakarta
     Target packages > Shell and utilitie > file
     Target packages > System tools > psmisc
     Target packages > Development tools > binutils (binaries)
     Target packages > Text editors and viewers > mc
-    Target packages > Interpreter languages and scripting > Lua libraries/modules : luasocket, luafilesystem, lua-cjson, lua-curl
-    System configuration: Enable root login with password (linux)
+    Target packages > Interpreter languages and scripting > Lua libraries/modules : luafilesystem, lua-cjson
   make BR2_DL_DIR="/share/dl"
   exit
 OR ./scripts/linux/recaldocker.sh
