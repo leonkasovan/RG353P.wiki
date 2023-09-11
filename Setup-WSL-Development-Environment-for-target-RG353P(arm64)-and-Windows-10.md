@@ -55,9 +55,11 @@ clean :
 	rm -f $(OBJ) $(TARGET)
 ```
 
-`PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" make`  
+
 
 # pkg-config for cross compiling aarch64
+`PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" make` (works) 
+OR  
 ```
 pkg-config --cflags --libs libcurl
 export PKG_CONFIG_DIR=""
