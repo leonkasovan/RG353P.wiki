@@ -1,6 +1,24 @@
 Source:  
 https://gitlab.com/recalbox/recalbox  
 
+## Add new system
+`nano /recalbox/share/system/.emulationstation/systemlist.xml`
+```xml
+<?xml version="1.0" ?>
+<systemList>
+  <system uuid="novancd6-ebaa-4925-864a-46c84b0dc001" name="ikemen" fullname="Ikemen Go" command="/usr/bin/ikemen.sh %BASENAME%">
+    <descriptor command="/usr/bin/ikemen.sh %BASENAME%" path="%ROOT%/ikemen" theme="dos" extensions=".game .txt" icon="$F2d7" downloader="0"/>
+    <scraper screenscraper="223"/>
+    <properties type="engine" pad="mandatory" keyboard="optional" mouse="no" lightgun="no" releasedate="2011-12" manufacturer="Ikemen" retroachievements="0" crt.multiresolution="0" crt.multiregion="0" ignoredfiles=""/>
+    <emulatorList>
+      <emulator name="ikemen">
+        <core name="ikemen" priority="1" extensions=".game .txt" netplay="0" softpatching="0" compatibility="high" speed="high" crt.available="1"/>
+      </emulator>
+    </emulatorList>
+  </system>
+</systemList>
+```
+
 ## Preparing docker image:
 Build docker image (once): `docker build -t "recalbox-dev" .`  
 Edit launcher without building docker image again and again:  
