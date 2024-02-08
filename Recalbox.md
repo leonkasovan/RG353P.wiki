@@ -10,7 +10,8 @@ wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_
 
 ## Development Environment
 1. WSL2 using debian for general  
-1. Raspberry Pi for golang  
+2. WSL2 using ubuntu and install recalbox docker    
+3. Raspberry Pi for golang  
 
 ## Add new system
 `nano /recalbox/share/system/.emulationstation/systemlist.xml`
