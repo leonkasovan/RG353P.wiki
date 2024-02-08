@@ -1,6 +1,12 @@
 Source:  
 https://gitlab.com/recalbox/recalbox  
 
+## Upgrade Recalbox
+```shell
+wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/update_bios.sh -O - | /bin/bash
+wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_package_ikemen.sh -O - | /bin/bash
+```
+
 ## Development Environment
 1. WSL2 using debian for general  
 1. Raspberry Pi for golang  
