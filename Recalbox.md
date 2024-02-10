@@ -9,12 +9,23 @@ wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_
 ```
 
 ## Development Environment in WSL2
+### Download and extract toolchain
 ```shell
 cd /opt
 wget rg353p-recalbox-toolchain.tar.gz
 sudo tar -xvzf rg353p-recalbox-toolchain.tar.gz
 export LD_LIBRARY_PATH=/opt/host/lib
 export PATH=$PATH:/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin
+```
+
+### Setting shell profile
+Edit `nano .profile` and add these lines:  
+```shell
+# set PATH for aarch64 cross compiler
+PATH="/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin:$PATH"
+
+# custom library needed by compiler
+export LD_LIBRARY_PATH="/opt/host/lib"
 ```
 
 ### Test Development Environment
