@@ -14,8 +14,6 @@ wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_
 cd /opt
 wget rg353p-recalbox-toolchain.tar.gz
 sudo tar -xvzf rg353p-recalbox-toolchain.tar.gz
-export LD_LIBRARY_PATH=/opt/host/lib
-export PATH=$PATH:/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin
 ```
 
 ### Setting shell profile
