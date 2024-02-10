@@ -8,10 +8,59 @@ wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_
 wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_package_luaxx.sh -O - | /bin/bash
 ```
 
-## Development Environment
-1. WSL2 using debian for general  
-2. WSL2 using ubuntu and install recalbox docker    
-3. Raspberry Pi for golang  
+## Development Environment in WSL2
+```shell
+cd /opt
+wget rg353p-recalbox-toolchain.tar.gz
+sudo tar -xvzf rg353p-recalbox-toolchain.tar.gz
+export LD_LIBRARY_PATH=/opt/host/lib
+export PATH=$PATH:/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin
+```
+
+### Test Development Environment
+1. Create file test_sdl2.c  
+```c
+#include <SDL2/SDL.h>
+
+int main() {
+    // Initialize SDL
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        SDL_Log("SDL initialization failed: %s\n", SDL_GetError());
+        return 1;
+    }
+
+    // Create a window
+    SDL_Window *window = SDL_CreateWindow("Simple SDL Example",
+                                          SDL_WINDOWPOS_UNDEFINED,
+                                          SDL_WINDOWPOS_UNDEFINED,
+                                          640, 480,
+                                          SDL_WINDOW_SHOWN);
+    if (!window) {
+        SDL_Log("Window creation failed: %s\n", SDL_GetError());
+        SDL_Quit();
+        return 1;
+    }
+
+    // Run the event loop
+    SDL_Event event;
+    int quit = 0;
+    while (!quit) {
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_QUIT) {
+                quit = 1;
+            }
+        }
+    }
+
+    // Clean up and quit SDL
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+    return 0;
+}
+```
+2. Compile: `aarch64-buildroot-linux-gnu-gcc -o test_sdl2 test_sdl2.c -lSDL2`   
+
+## Development Environment in Raspberry Pi 4
 
 ## Add new system
 `nano /recalbox/share/system/.emulationstation/systemlist.xml`
