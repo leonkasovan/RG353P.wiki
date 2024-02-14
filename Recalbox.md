@@ -71,7 +71,20 @@ int main() {
 ```
 2. Compile: `aarch64-buildroot-linux-gnu-gcc -o test_sdl2 test_sdl2.c -lSDL2`   
 
-## Development Environment in Raspberry Pi 4
+### Cross compile using Makefile
+```Makefile
+#CXX = aarch64-buildroot-linux-gnu-g++
+CXX = g++
+#EXE = example_sdl2_sdlrenderer2_linux_arm64
+EXE = example_sdl2_sdlrenderer2_linux_amd64
+
+SYSROOT = $(shell $(CXX) -print-sysroot)
+SDLCONFIG = $(SYSROOT)/usr/bin/sdl2-config
+PKGCONFIG = $(SYSROOT)/usr/bin/pkg-config
+
+CXXFLAGS = -Wall -Wformat -std=c++11 `$(SDLCONFIG) --cflags`
+LIBS = -lGLESv2 -ldl `$(SDLCONFIG) --libs`
+```
 
 ## Add new system
 `nano /recalbox/share/system/.emulationstation/systemlist.xml`
