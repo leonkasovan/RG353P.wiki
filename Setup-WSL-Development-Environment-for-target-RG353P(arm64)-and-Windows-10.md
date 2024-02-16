@@ -6,7 +6,8 @@ Gigabyte BIOS Motherboard (press DEL when booting):
 2. Download and install [DEBIAN](https://www.microsoft.com/store/productId/9MSVKQC78PK6) Linux Distro in Microsoft Store or   
 use command line: `wsl --install --distribution Ubuntu-22.04`  
 use command line: `wsl --install --distribution Debian`  
-3. Run linux env via Win+S: `wsl`   
+3. Update WSL (in power shell administrator) to support GUI apps `wsl --update`
+4. Run linux env via Win+S: `wsl`   
 
 # Install Development Environment for aarch64 / arm64
 1. Add package support for aarch64/arm64  
