@@ -14,58 +14,124 @@ wget https://raw.githubusercontent.com/leonkasovan/RG353P/main/recalbox/install_
 ### Download and extract toolchain
 ```shell
 cd /opt
-wget rg353p-recalbox-toolchain.tar.gz
+wget https://github.com/rg35xx-cfw/Koriki/releases/download/koriki_batocera_rg35xx_sdk_20240208/arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz
+wget https://github.com/leonkasovan/RG353P/releases/download/recalbox-9.1/rg353p-recalbox-toolchain.tar.gz
 sudo tar -xvzf rg353p-recalbox-toolchain.tar.gz
+sudo tar -xvzf arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz
 ```
 
 ### Setting shell profile
 Edit `nano .profile` and add these lines:  
 ```shell
 # set PATH for aarch64 cross compiler
-PATH="/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin:$PATH"
+PATH="/opt/arm-buildroot-linux-gnueabihf_sdk-buildroot/bin:/opt/arm-buildroot-linux-gnueabihf_sdk-buildroot/arm-buildroot-linux-gnueabihf/sysroot/usr/bin:/opt/host/bin:/opt/host/aarch64-buildroot-linux-gnu/sysroot/usr/bin:$PATH"
 
 # custom library needed by compiler
-export LD_LIBRARY_PATH="/opt/host/lib"
+export LD_LIBRARY_PATH="/opt/host/lib:/opt/arm-buildroot-linux-gnueabihf_sdk-buildroot/lib"
+
+# for running GUI in WSL2
+export DISPLAY=:0
+export XDG_RUNTIME_DIR=/home/pi
+export RUNLEVEL=3
+export LIBGL_ALWAYS_INDIRECT=1
+
 ```
 
 ### Test Development Environment
 1. Create file test_sdl2.c  
 ```c
 #include <SDL2/SDL.h>
+#include <stdio.h>
 
-int main() {
-    // Initialize SDL
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        SDL_Log("SDL initialization failed: %s\n", SDL_GetError());
-        return 1;
-    }
-
-    // Create a window
-    SDL_Window *window = SDL_CreateWindow("Simple SDL Example",
-                                          SDL_WINDOWPOS_UNDEFINED,
-                                          SDL_WINDOWPOS_UNDEFINED,
-                                          640, 480,
-                                          SDL_WINDOW_SHOWN);
-    if (!window) {
-        SDL_Log("Window creation failed: %s\n", SDL_GetError());
-        SDL_Quit();
-        return 1;
-    }
-
-    // Run the event loop
-    SDL_Event event;
-    int quit = 0;
-    while (!quit) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                quit = 1;
+// Function to handle events
+void handleEvents(SDL_Event *event, int *quit) {
+    while (SDL_PollEvent(event) != 0) {
+        if (event->type == SDL_QUIT) {
+            *quit = 1;
+        } else if (event->type == SDL_KEYDOWN) {
+            if (event->key.keysym.sym == SDLK_ESCAPE) {
+                *quit = 1;
             }
         }
     }
+}
 
-    // Clean up and quit SDL
+// Function to print available video drivers
+void printAvailableVideoDrivers() {
+    int numDrivers = SDL_GetNumVideoDrivers();
+    printf("Available Video Drivers:\n");
+
+    for (int i = 0; i < numDrivers; ++i) {
+        const char *driverName = SDL_GetVideoDriver(i);
+        printf("%d. %s\n", i + 1, driverName);
+    }
+}
+
+int main(int argc, char* argv[]) {
+    // Print available video drivers
+    printAvailableVideoDrivers();
+
+    // Set the desired video driver (x11 in this case)
+    // if (setenv("SDL_VIDEODRIVER", "KMSDRM", 1) != 0) {
+    //     printf("Failed to set SDL_VIDEODRIVER environment variable!\n");
+    //     return 1;
+    // }
+
+    // Initialize SDL
+    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+        printf("SDL could not initialize! SDL_Error: %s\n", SDL_GetError());
+        return 1;
+    }
+
+    // Get and print the current video driver
+    const char *currentDriver = SDL_GetCurrentVideoDriver();
+    printf("Current Video Driver: %s\n", currentDriver);
+
+    // Create a window
+    SDL_Window* window = SDL_CreateWindow("Green Rectangle", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 640, 480, SDL_WINDOW_SHOWN);
+    if (window == NULL) {
+        printf("Window could not be created! SDL_Error: %s\n", SDL_GetError());
+        return 1;
+    }
+
+    // Create a renderer
+    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    if (renderer == NULL) {
+        printf("Renderer could not be created! SDL_Error: %s\n", SDL_GetError());
+        return 1;
+    }
+
+    // Set the draw color to green
+    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+
+    // Create a green rectangle
+    SDL_Rect rect = {100, 100, 200, 200};
+
+    // Main loop
+    int quit = 0;
+    SDL_Event event;
+    while (!quit) {
+        // Handle events
+        handleEvents(&event, &quit);
+
+        // Clear the screen
+        SDL_RenderClear(renderer);
+
+        // Draw the green rectangle
+        SDL_RenderFillRect(renderer, &rect);
+
+        // Update the screen
+        SDL_RenderPresent(renderer);
+
+        // Add a small delay to avoid high CPU usage
+        SDL_Delay(10);
+    }
+
+    // Clean up
+    SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
+
     return 0;
 }
 ```
@@ -73,17 +139,22 @@ int main() {
 
 ### Cross compile using Makefile
 ```Makefile
-#CXX = aarch64-buildroot-linux-gnu-g++
-CXX = g++
-#EXE = example_sdl2_sdlrenderer2_linux_arm64
-EXE = example_sdl2_sdlrenderer2_linux_amd64
+CC = x86_64-linux-gnu-gcc-12
+EXE = test_sdl2
+# CC = aarch64-buildroot-linux-gnu-gcc
+# EXE = test_sdl2_arm64
+# CC = arm-buildroot-linux-gnueabihf-gcc
+# EXE = test_sdl2_arm
 
-SYSROOT = $(shell $(CXX) -print-sysroot)
+SYSROOT = $(shell $(CC) -print-sysroot)
 SDLCONFIG = $(SYSROOT)/usr/bin/sdl2-config
 PKGCONFIG = $(SYSROOT)/usr/bin/pkg-config
 
-CXXFLAGS = -Wall -Wformat -std=c++11 `$(SDLCONFIG) --cflags`
-LIBS = -lGLESv2 -ldl `$(SDLCONFIG) --libs`
+CFLAGS = -Wall -Wformat `$(SDLCONFIG) --cflags`
+LIBS = -s `$(SDLCONFIG) --libs`
+
+all:
+	$(CC) -o $(EXE) test_sdl2.c $(CFLAGS) $(LIBS)
 ```
 
 ## Add new system
