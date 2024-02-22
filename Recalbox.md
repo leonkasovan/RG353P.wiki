@@ -163,12 +163,32 @@ all:
 <?xml version="1.0" ?>
 <systemList>
   <system uuid="novancd6-ebaa-4925-864a-46c84b0dc001" name="ikemen" fullname="Ikemen Go">
-    <descriptor command="/usr/bin/ikemen.sh %BASENAME%" path="%ROOT%/ikemen" theme="dos" extensions=".game .txt" icon="$F2d7" downloader="0"/>
+    <descriptor command="/usr/bin/Ikemen_GO_Linux_RG353P -game %ROM%" path="%ROOT%/ikemen" theme="dos" extensions=".game" icon="$F2d7" downloader="0"/>
     <scraper screenscraper="223"/>
     <properties type="engine" pad="mandatory" keyboard="optional" mouse="no" lightgun="no" releasedate="2011-12" manufacturer="Ikemen" retroachievements="0" crt.multiresolution="0" crt.multiregion="0" ignoredfiles=""/>
     <emulatorList>
       <emulator name="ikemen">
-        <core name="ikemen" priority="1" extensions=".game .txt" netplay="0" softpatching="0" compatibility="high" speed="high" crt.available="1"/>
+        <core name="ikemen" priority="1" extensions=".game" netplay="0" softpatching="0" compatibility="high" speed="high" crt.available="1"/>
+      </emulator>
+    </emulatorList>
+  </system>
+  <system uuid="novancd6-ebaa-4925-864a-46c84b0dc003" name="love" fullname="Love 2D Engine">
+    <descriptor command="/usr/bin/love %ROM%" path="%ROOT%/love" theme="dos" extensions=".zip .love" icon="$F2d7" downloader="0"/>
+    <scraper screenscraper="223"/>
+    <properties type="engine" pad="mandatory" keyboard="optional" mouse="no" lightgun="no" releasedate="2011-12" manufacturer="Ikemen" retroachievements="0" crt.multiresolution="0" crt.multiregion="0" ignoredfiles=""/>
+    <emulatorList>
+      <emulator name="love">
+        <core name="love" priority="1" extensions=".zip .love" netplay="0" softpatching="0" compatibility="high" speed="high" crt.available="1"/>
+      </emulator>
+    </emulatorList>
+  </system>
+  <system uuid="novancd6-ebaa-4925-864a-46c84b0dc002" name="addon" fullname="Add-On">
+    <descriptor command="/bin/bash %ROM%" path="%ROOT%/addon" theme="dos" extensions=".sh" icon="$F2d7" downloader="0"/>
+    <scraper screenscraper="223"/>
+    <properties type="engine" pad="mandatory" keyboard="optional" mouse="no" lightgun="no" releasedate="2011-12" manufacturer="Linux" retroachievements="0" crt.multiresolution="0" crt.multiregion="0" ignoredfiles=""/>
+    <emulatorList>
+      <emulator name="bash">
+        <core name="bash" priority="1" extensions=".sh" netplay="0" softpatching="0" compatibility="high" speed="high" crt.available="1"/>
       </emulator>
     </emulatorList>
   </system>
