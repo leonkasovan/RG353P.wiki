@@ -174,6 +174,8 @@ all:
   </system>
 </systemList>
 ```
+## Compatibility Layer SDL 1.2 in Recalbox
+In Recalbox OS, using Custom Front-End: Emulation Station. It only launchs SDL2 application. SDL1.2 application can not be launched in this front-end. So to be enable run SDL1.2 application, it needs specific for library sdl1.2 https://github.com/libsdl-org/sdl12-compat. Binary for aarch64 is not provided in official SDL repository. So we need to build it manually and replace sdl1.2 binary in RG353P.
 
 ## Preparing docker image:
 Build docker image (once): `docker build -t "recalbox-dev" .`  
