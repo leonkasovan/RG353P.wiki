@@ -507,3 +507,15 @@ mouse.move.down: (int)MouseMove::Down
 mouse.move.left: (int)MouseMove::Left
 mouse.move.right:(int)MouseMove::Right
 ```
+
+## Generate global systemlist.xml
+```shell
+# enter docker shell
+./scripts/linux/recaldocker.sh bash
+
+# generate global systemlist.xml
+python3 package/recalbox-romfs2/scripts/romfs.py -systems package/recalbox-romfs2/systems -buildsystems output/target/recalbox/share_init/system/.emulationstation/systemlist.xml
+
+# install default roms and its folder
+python3 package/recalbox-romfs2/scripts/romfs.py -systems package/recalbox-romfs2/systems -installroms output/target/recalbox/
+```
