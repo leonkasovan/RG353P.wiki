@@ -519,3 +519,13 @@ python3 package/recalbox-romfs2/scripts/romfs.py -systems package/recalbox-romfs
 # install default roms and its folder
 python3 package/recalbox-romfs2/scripts/romfs.py -systems package/recalbox-romfs2/systems -installroms output/target/recalbox/
 ```
+
+## Generating images/recalbox files
+Executing post-image script `/home/ark/recalbox-rg353x/board/recalbox/copy-recalbox-archives.sh`  
+```
+Preparing genimage.cfg
+Command: prepare_genimage_cfg /home/ark/recalbox-rg353x/board/recalbox/anbernic/rg353x/genimage.cfg
+
+Generating image /home/ark/recalbox-rg353x/output/images/recalbox/recalbox.img
+Command: generate_recalbox_img /home/ark/recalbox-rg353x/output/target /home/ark/recalbox-rg353x/output/images /home/ark/recalbox-rg353x/output/images/recalbox /home/ark/recalbox-rg353x/output/build/genimage.tmp
+```
